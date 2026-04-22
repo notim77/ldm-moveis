@@ -1,17 +1,17 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Heart, MessageCircle, CheckCircle2, Eye } from 'lucide-react';
-import { STORE } from '../mock';
 import { Button } from './ui/button';
 import { useToast } from '../hooks/use-toast';
+import { waLink } from '../lib/utils-ldm';
 
-const ProductCard = ({ p, onView }) => {
+const ProductCard = ({ p }) => {
   const [fav, setFav] = useState(false);
   const { toast } = useToast();
-
-  const wa = `https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent(`Olá! Tenho interesse no produto: ${p.name} (SKU: ${p.sku}). Poderia me enviar orçamento?`)}`;
+  const wa = waLink(`Olá! Tenho interesse no produto: ${p.name}. Poderia me enviar orçamento?`);
 
   const toggleFav = (e) => {
-    e.stopPropagation();
+    e.preventDefault(); e.stopPropagation();
     setFav(!fav);
     toast({ title: !fav ? 'Adicionado aos favoritos' : 'Removido dos favoritos', description: p.name });
   };
@@ -26,34 +26,32 @@ const ProductCard = ({ p, onView }) => {
         <Heart size={16} fill={fav ? 'currentColor' : 'none'} />
       </button>
 
-      <div className="relative aspect-square bg-gray-50 overflow-hidden">
+      <Link to={`/produto/${p.slug}`} className="block relative aspect-square bg-gray-50 overflow-hidden">
         <img
           src={p.image}
           alt={p.name}
           loading="lazy"
           className="w-full h-full object-contain p-3 group-hover:scale-105 transition-transform duration-500"
         />
-        <button
-          onClick={() => onView && onView(p)}
-          className="absolute inset-x-3 bottom-3 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all bg-[#0e2a47] text-white rounded-full py-2 text-xs font-semibold flex items-center justify-center gap-2"
-        >
+        <div className="absolute inset-x-3 bottom-3 opacity-0 group-hover:opacity-100 translate-y-2 group-hover:translate-y-0 transition-all bg-[#0e2a47] text-white rounded-full py-2 text-xs font-semibold flex items-center justify-center gap-2">
           <Eye size={14} /> Ver detalhes
-        </button>
-      </div>
+        </div>
+      </Link>
 
       <div className="p-4 flex flex-col flex-1">
-        <h3 className="text-sm font-semibold text-[#0e2a47] line-clamp-2 min-h-[2.6rem] leading-snug">
+        <Link to={`/produto/${p.slug}`} className="text-sm font-semibold text-[#0e2a47] line-clamp-2 min-h-[2.6rem] leading-snug hover:text-[#c69a2d]">
           {p.name}
-        </h3>
-        <div className="mt-2 flex items-center gap-2 text-xs text-gray-500">
-          <CheckCircle2 size={14} className="text-green-600" />
-          <span>{p.stock} em estoque</span>
-        </div>
-        <div className="text-[11px] text-gray-400 mt-1">SKU: {p.sku}</div>
-
-        <div className="mt-3 pt-3 border-t border-gray-100 flex items-center gap-2">
-          <span className="text-xs text-gray-600">Consultar preço</span>
-          <a href={wa} target="_blank" rel="noreferrer" className="ml-auto">
+        </Link>
+        {p.stock > 0 && (
+          <div className="mt-2 flex items-center gap-2 text-xs text-gray-500">
+            <CheckCircle2 size={14} className="text-green-600" />
+            <span>{p.stock} em estoque</span>
+          </div>
+        )}
+        {p.sku && <div className="text-[11px] text-gray-400 mt-1">SKU: {p.sku}</div>}
+        <div className="mt-auto pt-3 border-t border-gray-100 flex items-center gap-2">
+          <span className="text-xs text-gray-600">Consultar</span>
+          <a href={wa} target="_blank" rel="noreferrer" className="ml-auto" onClick={(e) => e.stopPropagation()}>
             <Button size="sm" className="bg-[#25d366] hover:bg-[#1fb957] text-white rounded-full h-9 px-4 text-xs">
               <MessageCircle size={14} className="mr-1.5" /> Orçar
             </Button>

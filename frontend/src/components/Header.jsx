@@ -1,18 +1,31 @@
 import React, { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
 import { Search, Menu, X, Phone, Mail, MapPin, Clock, ShoppingBag } from 'lucide-react';
-import { STORE, NAV } from '../mock';
+import { STORE } from '../mock';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
+import { waLink } from '../lib/utils-ldm';
+
+const NAV = [
+  { label: 'Início', to: '/' },
+  { label: 'Catálogo', to: '/catalogo' },
+  { label: 'Sobre', to: '/sobre' },
+  { label: 'Contato', to: '/contato' },
+];
 
 const Header = () => {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const nav = useNavigate();
 
-  const wa = `https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent('Olá! Vim do site LDM Móveis e gostaria de mais informações.')}`;
+  const onSearch = (e) => {
+    e.preventDefault();
+    const q = query.trim();
+    nav(q ? `/catalogo?q=${encodeURIComponent(q)}` : '/catalogo');
+  };
 
   return (
     <header className="w-full bg-white sticky top-0 z-50 shadow-sm">
-      {/* Top bar */}
       <div className="bg-[#0e2a47] text-white text-xs">
         <div className="max-w-7xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-4">
@@ -26,77 +39,47 @@ const Header = () => {
         </div>
       </div>
 
-      {/* Main bar */}
       <div className="max-w-7xl mx-auto px-4 py-4 flex items-center gap-4">
-        {/* Logo */}
-        <a href="#home" className="flex items-center gap-2">
+        <Link to="/" className="flex items-center gap-2">
           <div className="w-11 h-11 rounded-md bg-[#0e2a47] text-[#f6c34a] grid place-items-center font-black text-lg">LDM</div>
           <div className="leading-tight">
             <div className="font-bold text-[#0e2a47] text-lg">{STORE.name}</div>
             <div className="text-[11px] text-gray-500 -mt-0.5">{STORE.tagline}</div>
           </div>
-        </a>
+        </Link>
 
-        {/* Search */}
-        <div className="flex-1 hidden md:flex items-center gap-2 max-w-xl mx-auto relative">
-          <Input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Buscar produtos, cadeiras, mesas..."
-            className="pl-10 pr-4 h-11 rounded-full border-gray-300 focus-visible:ring-[#f6c34a]"
-          />
+        <form onSubmit={onSearch} className="flex-1 hidden md:flex items-center gap-2 max-w-xl mx-auto relative">
+          <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar produtos, cadeiras, mesas..." className="pl-10 pr-4 h-11 rounded-full border-gray-300 focus-visible:ring-[#f6c34a]" />
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={18} />
-        </div>
+        </form>
 
-        {/* CTA */}
         <div className="flex items-center gap-2">
-          <a href={wa} target="_blank" rel="noreferrer" className="hidden md:inline-flex">
-            <Button className="bg-[#25d366] hover:bg-[#1fb957] text-white rounded-full px-5 h-11">
-              <Phone size={16} className="mr-2" /> Orçamento
-            </Button>
+          <a href={waLink('Olá! Gostaria de um orçamento')} target="_blank" rel="noreferrer" className="hidden md:inline-flex">
+            <Button className="bg-[#25d366] hover:bg-[#1fb957] text-white rounded-full px-5 h-11"><Phone size={16} className="mr-2" /> Orçamento</Button>
           </a>
-          <button onClick={() => setOpen(!open)} className="lg:hidden p-2 text-[#0e2a47]">
-            {open ? <X /> : <Menu />}
-          </button>
-          <button className="relative p-2 text-[#0e2a47] hidden md:block">
-            <ShoppingBag />
-          </button>
+          <button onClick={() => setOpen(!open)} className="lg:hidden p-2 text-[#0e2a47]">{open ? <X /> : <Menu />}</button>
+          <Link to="/catalogo" className="p-2 text-[#0e2a47] hidden md:block"><ShoppingBag /></Link>
         </div>
       </div>
 
-      {/* Nav */}
       <nav className="border-t border-gray-100 hidden lg:block">
         <div className="max-w-7xl mx-auto px-4 flex items-center gap-1 overflow-x-auto">
           {NAV.map((n) => (
-            <a
-              key={n.href}
-              href={n.href}
-              className="px-4 py-3 text-sm text-gray-700 hover:text-[#0e2a47] hover:bg-[#f6c34a]/20 transition-colors font-medium whitespace-nowrap"
-            >
+            <Link key={n.to} to={n.to} className="px-4 py-3 text-sm text-gray-700 hover:text-[#0e2a47] hover:bg-[#f6c34a]/20 transition-colors font-medium whitespace-nowrap">
               {n.label}
-            </a>
+            </Link>
           ))}
         </div>
       </nav>
 
-      {/* Mobile menu */}
       {open && (
         <div className="lg:hidden border-t border-gray-100 bg-white">
-          <div className="px-4 py-2">
-            <div className="flex items-center gap-2 mb-2">
-              <Search size={18} className="text-gray-400" />
-              <input
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Buscar..."
-                className="flex-1 py-2 outline-none text-sm"
-              />
-            </div>
-          </div>
+          <form onSubmit={onSearch} className="px-4 py-2 flex items-center gap-2 border-b border-gray-100">
+            <Search size={18} className="text-gray-400" />
+            <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Buscar..." className="flex-1 py-2 outline-none text-sm" />
+          </form>
           {NAV.map((n) => (
-            <a key={n.href} href={n.href} onClick={() => setOpen(false)} className="block px-4 py-3 border-t border-gray-100 text-sm text-gray-700 hover:bg-gray-50">
-              {n.label}
-            </a>
+            <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="block px-4 py-3 border-t border-gray-100 text-sm text-gray-700 hover:bg-gray-50">{n.label}</Link>
           ))}
         </div>
       )}

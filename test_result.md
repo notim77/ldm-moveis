@@ -101,3 +101,242 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: "Test LDM Móveis FastAPI backend on the deployed REACT_APP_BACKEND_URL. All endpoints are prefixed with /api. Admin credentials: admin@ldmmoveis.com / admin123."
+
+backend:
+  - task: "API Welcome Message"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "GET /api/ endpoint working correctly. Returns welcome message 'LDM Móveis API' with status 200."
+
+  - task: "Categories API"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "GET /api/categories endpoint working correctly. Returns 9 categories with count fields. Total products: 1476."
+
+  - task: "Products Listing API"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "GET /api/products endpoint working correctly. Returns items, total, page, limit, pages fields. Pagination working with limit parameter."
+
+  - task: "Products Category Filter"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "GET /api/products?category=cadeiras-corporativas&limit=3 working correctly. Filters products by category."
+
+  - task: "Products Featured Filter"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "GET /api/products?featured=true&limit=10 working correctly. Returns only featured products."
+
+  - task: "Products Search"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "GET /api/products?q=cadeira&limit=5 working correctly. Search by name functionality working."
+
+  - task: "Product by Slug API"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "GET /api/products/{slug} working correctly. Returns product details for valid slug and 404 for invalid slug."
+
+  - task: "Lead Creation API"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "POST /api/leads working correctly. Creates lead with JSON data and returns lead ID."
+
+  - task: "Authentication - Wrong Credentials"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "POST /api/auth/login with wrong credentials correctly returns 401 status."
+
+  - task: "Authentication - Correct Credentials"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "POST /api/auth/login with admin@ldmmoveis.com / admin123 working correctly. Returns access_token."
+
+  - task: "Authentication - User Profile"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "GET /api/auth/me with Bearer token working correctly. Returns email and role."
+
+  - task: "Admin Stats API"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "GET /api/admin/stats with token working correctly. Returns total_products: 1476."
+
+  - task: "Admin Leads Listing"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "GET /api/admin/leads with token working correctly. Returns leads list including the test lead created."
+
+  - task: "Lead Update API"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "PATCH /api/admin/leads/{id} with token working correctly. Updates lead status to 'contacted'."
+
+  - task: "Product Creation API"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "POST /api/admin/products with token working correctly. Creates new product with auto-generated slug."
+
+  - task: "Product Update API"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "PATCH /api/admin/products/{id} with token working correctly. Updates product featured status."
+
+  - task: "Product Deletion API"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "DELETE /api/admin/products/{id} with token working correctly. Deletes product successfully."
+
+  - task: "Admin Authorization Check"
+    implemented: true
+    working: true
+    file: "backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+      - working: true
+        agent: "testing"
+        comment: "GET /api/admin/leads without token correctly returns 401 unauthorized."
+
+frontend:
+  # No frontend testing performed as per instructions
+
+metadata:
+  created_by: "testing_agent"
+  version: "1.0"
+  test_sequence: 1
+  run_ui: false
+
+test_plan:
+  current_focus:
+    - "All backend API endpoints tested"
+  stuck_tasks: []
+  test_all: true
+  test_priority: "sequential"
+
+agent_communication:
+  - agent: "testing"
+    message: "Comprehensive backend API testing completed successfully. All 18 endpoints tested and working correctly. Created backend_test.py for automated testing. All tests passed: Welcome message, categories with product counts (1476 total), product listing with pagination/filtering/search, product details by slug with 404 handling, lead creation and management, authentication with correct/incorrect credentials, admin stats, admin lead management, product CRUD operations, and proper authorization checks. No critical issues found."
