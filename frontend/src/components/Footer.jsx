@@ -29,6 +29,7 @@ const Footer = () => {
           <ul className="space-y-2 text-sm text-white/75">
             <li><Link to="/" className="hover:text-[#f6c34a]">Início</Link></li>
             <li><Link to="/catalogo" className="hover:text-[#f6c34a]">Catálogo completo</Link></li>
+            <li><Link to="/blog" className="hover:text-[#f6c34a]">Blog</Link></li>
             <li><Link to="/sobre" className="hover:text-[#f6c34a]">Sobre nós</Link></li>
             <li><Link to="/contato" className="hover:text-[#f6c34a]">Contato</Link></li>
           </ul>

@@ -7,14 +7,15 @@ import ProductSection from '../components/ProductSection';
 import WhatsAppButton from '../components/WhatsAppButton';
 import Footer from '../components/Footer';
 import { Toaster } from '../components/ui/toaster';
-import { listProducts } from '../lib/api';
+import { listProducts, listPosts } from '../lib/api';
 import { Link } from 'react-router-dom';
-import { MessageCircle } from 'lucide-react';
+import { MessageCircle, Calendar, ArrowRight } from 'lucide-react';
 import { Button } from '../components/ui/button';
 import { waLink } from '../lib/utils-ldm';
 
 const Home = () => {
   const [sections, setSections] = useState({});
+  const [posts, setPosts] = useState([]);
 
   useEffect(() => {
     const load = async () => {
@@ -32,6 +33,7 @@ const Home = () => {
         try { const r = await listProducts(params); results[k] = r.items; } catch { results[k] = []; }
       }
       setSections(results);
+      try { const rb = await listPosts({ limit: 3 }); setPosts(rb.items); } catch { setPosts([]); }
     };
     load();
   }, []);
@@ -88,6 +90,39 @@ const Home = () => {
           <Link to="/catalogo"><Button className="mt-5 bg-[#0e2a47] hover:bg-[#143b63] text-white rounded-full h-12 px-8 font-bold">Ver catálogo</Button></Link>
         </div>
       </section>
+
+      {posts.length > 0 && (
+        <section className="py-14 bg-[#f8f5ef]">
+          <div className="max-w-7xl mx-auto px-4">
+            <div className="flex items-end justify-between gap-4 mb-6 flex-wrap">
+              <div>
+                <div className="inline-block h-1 w-10 rounded-full mb-3 bg-[#f6c34a]" />
+                <h2 className="text-2xl md:text-3xl font-black text-[#0e2a47]">Últimas do Blog</h2>
+                <p className="text-gray-500 mt-1 text-sm">Dicas de decoração, ergonomia e muito mais</p>
+              </div>
+              <Link to="/blog" className="text-[#0e2a47] font-semibold hover:text-[#c69a2d] text-sm inline-flex items-center gap-1">Ver todos <ArrowRight size={14} /></Link>
+            </div>
+            <div className="grid sm:grid-cols-3 gap-5">
+              {posts.map((p) => (
+                <Link key={p.id} to={`/blog/${p.slug}`} className="group bg-white rounded-xl border border-gray-200 overflow-hidden hover:border-[#f6c34a] hover:shadow-lg transition-all flex flex-col">
+                  <div className="aspect-[16/10] overflow-hidden bg-gray-100">
+                    {p.cover && <img src={p.cover} alt={p.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />}
+                  </div>
+                  <div className="p-5 flex flex-col flex-1">
+                    <div className="flex items-center gap-2 text-xs text-gray-500 mb-2">
+                      <Calendar size={12} /> {new Date(p.created_at).toLocaleDateString('pt-BR')}
+                      <span className="capitalize">· {p.category}</span>
+                    </div>
+                    <h3 className="font-bold text-[#0e2a47] leading-snug group-hover:text-[#c69a2d] line-clamp-2">{p.title}</h3>
+                    <p className="text-sm text-gray-600 mt-2 line-clamp-3 flex-1">{p.excerpt}</p>
+                    <span className="text-[#c69a2d] font-semibold text-sm mt-3">Ler artigo →</span>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <Footer />
       <WhatsAppButton />

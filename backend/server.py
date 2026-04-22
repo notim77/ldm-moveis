@@ -261,6 +261,102 @@ async def stats(_: str = Depends(current_admin)):
     return {'total_products': total_products, 'active_products': active_products, 'total_leads': total_leads, 'new_leads': new_leads}
 
 
+class Post(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    slug: str
+    title: str
+    excerpt: str = ''
+    content: str
+    cover: str = ''
+    category: str = 'dicas'
+    author: str = 'Equipe LDM'
+    tags: List[str] = []
+    published: bool = True
+    created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
+
+
+class PostIn(BaseModel):
+    title: str
+    slug: Optional[str] = None
+    excerpt: str = ''
+    content: str
+    cover: str = ''
+    category: str = 'dicas'
+    author: str = 'Equipe LDM'
+    tags: List[str] = []
+    published: bool = True
+
+
+BLOG_CATEGORIES = [
+    {'slug': 'decoracao', 'label': 'Decoração'},
+    {'slug': 'ergonomia', 'label': 'Ergonomia'},
+    {'slug': 'escritorio', 'label': 'Escritório'},
+    {'slug': 'relacionamentos', 'label': 'Relacionamentos'},
+    {'slug': 'dicas', 'label': 'Dicas Gerais'},
+]
+
+
+@api.get('/blog/categories')
+async def blog_categories():
+    return BLOG_CATEGORIES
+
+
+@api.get('/blog')
+async def blog_list(category: Optional[str] = None, q: Optional[str] = None, page: int = Query(1, ge=1), limit: int = Query(12, ge=1, le=50)):
+    filt = {'published': True}
+    if category and category != 'all':
+        filt['category'] = category
+    if q:
+        filt['title'] = {'$regex': q, '$options': 'i'}
+    skip = (page - 1) * limit
+    total = await db.posts.count_documents(filt)
+    cursor = db.posts.find(filt).sort('created_at', -1).skip(skip).limit(limit)
+    items = [_clean(d) for d in await cursor.to_list(length=limit)]
+    return {'items': items, 'total': total, 'page': page, 'pages': (total + limit - 1) // limit}
+
+
+@api.get('/blog/{slug}')
+async def blog_get(slug: str):
+    doc = await db.posts.find_one({'slug': slug, 'published': True})
+    if not doc:
+        raise HTTPException(404, 'Post não encontrado')
+    return _clean(doc)
+
+
+@api.post('/admin/posts')
+async def admin_create_post(body: PostIn, _: str = Depends(current_admin)):
+    slug = body.slug or slugify(body.title)
+    base = slug; i = 1
+    while await db.posts.find_one({'slug': slug}):
+        slug = f"{base}-{i}"; i += 1
+    p = Post(**{**body.dict(), 'slug': slug})
+    await db.posts.insert_one(p.dict())
+    return _clean(p.dict())
+
+
+@api.get('/admin/posts')
+async def admin_list_posts(_: str = Depends(current_admin)):
+    cursor = db.posts.find().sort('created_at', -1).limit(200)
+    return [_clean(d) for d in await cursor.to_list(length=200)]
+
+
+@api.patch('/admin/posts/{post_id}')
+async def admin_update_post(post_id: str, body: dict, _: str = Depends(current_admin)):
+    allowed = {'title', 'excerpt', 'content', 'cover', 'category', 'author', 'tags', 'published'}
+    upd = {k: v for k, v in body.items() if k in allowed}
+    await db.posts.update_one({'id': post_id}, {'$set': upd})
+    doc = await db.posts.find_one({'id': post_id})
+    if not doc:
+        raise HTTPException(404, 'Post não encontrado')
+    return _clean(doc)
+
+
+@api.delete('/admin/posts/{post_id}')
+async def admin_delete_post(post_id: str, _: str = Depends(current_admin)):
+    r = await db.posts.delete_one({'id': post_id})
+    return {'deleted': r.deleted_count}
+
+
 @api.get('/')
 async def root():
     return {'message': 'LDM Móveis API', 'version': '1.0'}

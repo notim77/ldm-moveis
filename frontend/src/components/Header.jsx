@@ -9,6 +9,7 @@ import { waLink } from '../lib/utils-ldm';
 const NAV = [
   { label: 'Início', to: '/' },
   { label: 'Catálogo', to: '/catalogo' },
+  { label: 'Blog', to: '/blog' },
   { label: 'Sobre', to: '/sobre' },
   { label: 'Contato', to: '/contato' },
 ];

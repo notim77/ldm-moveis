@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, Navigate, Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { Package, MessageSquare, LogOut, LayoutDashboard, Home } from 'lucide-react';
+import { Package, MessageSquare, LogOut, LayoutDashboard, Home, FileText } from 'lucide-react';
 import { Button } from '../components/ui/button';
 
 const AdminLayout = () => {
@@ -24,6 +24,7 @@ const AdminLayout = () => {
     { to: '/admin', I: LayoutDashboard, label: 'Dashboard', exact: true },
     { to: '/admin/produtos', I: Package, label: 'Produtos' },
     { to: '/admin/leads', I: MessageSquare, label: 'Leads / Orçamentos' },
+    { to: '/admin/blog', I: FileText, label: 'Blog / Posts' },
   ];
 
   return (

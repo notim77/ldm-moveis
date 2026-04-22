@@ -11,6 +11,9 @@ import AdminLayout from './pages/AdminLayout';
 import AdminDashboard from './pages/AdminDashboard';
 import AdminProducts from './pages/AdminProducts';
 import AdminLeads from './pages/AdminLeads';
+import AdminPosts from './pages/AdminPosts';
+import Blog from './pages/Blog';
+import BlogPost from './pages/BlogPost';
 
 function App() {
   return (
@@ -22,11 +25,14 @@ function App() {
           <Route path="/produto/:slug" element={<Product />} />
           <Route path="/sobre" element={<About />} />
           <Route path="/contato" element={<Contact />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/admin/login" element={<AdminLogin />} />
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<AdminDashboard />} />
             <Route path="produtos" element={<AdminProducts />} />
             <Route path="leads" element={<AdminLeads />} />
+            <Route path="blog" element={<AdminPosts />} />
           </Route>
         </Routes>
       </BrowserRouter>

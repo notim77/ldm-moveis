@@ -27,3 +27,12 @@ export const adminDeleteLead = (id) => api.delete(`/admin/leads/${id}`).then((r)
 export const adminCreateProduct = (data) => api.post('/admin/products', data).then((r) => r.data);
 export const adminUpdateProduct = (id, data) => api.patch(`/admin/products/${id}`, data).then((r) => r.data);
 export const adminDeleteProduct = (id) => api.delete(`/admin/products/${id}`).then((r) => r.data);
+
+// blog
+export const listPosts = (params = {}) => api.get('/blog', { params }).then((r) => r.data);
+export const getPost = (slug) => api.get(`/blog/${slug}`).then((r) => r.data);
+export const listBlogCategories = () => api.get('/blog/categories').then((r) => r.data);
+export const adminListPosts = () => api.get('/admin/posts').then((r) => r.data);
+export const adminCreatePost = (data) => api.post('/admin/posts', data).then((r) => r.data);
+export const adminUpdatePost = (id, data) => api.patch(`/admin/posts/${id}`, data).then((r) => r.data);
+export const adminDeletePost = (id) => api.delete(`/admin/posts/${id}`).then((r) => r.data);
