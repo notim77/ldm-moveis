@@ -271,6 +271,8 @@ class Post(BaseModel):
     category: str = 'dicas'
     author: str = 'Equipe LDM'
     tags: List[str] = []
+    meta_description: str = ''
+    keywords: str = ''
     published: bool = True
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
@@ -284,6 +286,8 @@ class PostIn(BaseModel):
     category: str = 'dicas'
     author: str = 'Equipe LDM'
     tags: List[str] = []
+    meta_description: str = ''
+    keywords: str = ''
     published: bool = True
 
 
@@ -342,7 +346,7 @@ async def admin_list_posts(_: str = Depends(current_admin)):
 
 @api.patch('/admin/posts/{post_id}')
 async def admin_update_post(post_id: str, body: dict, _: str = Depends(current_admin)):
-    allowed = {'title', 'excerpt', 'content', 'cover', 'category', 'author', 'tags', 'published'}
+    allowed = {'title', 'excerpt', 'content', 'cover', 'category', 'author', 'tags', 'meta_description', 'keywords', 'published'}
     upd = {k: v for k, v in body.items() if k in allowed}
     await db.posts.update_one({'id': post_id}, {'$set': upd})
     doc = await db.posts.find_one({'id': post_id})

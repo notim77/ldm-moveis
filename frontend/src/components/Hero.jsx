@@ -17,38 +17,39 @@ const Hero = () => {
 
   return (
     <section id="home" className="relative bg-gradient-to-br from-[#0e2a47] to-[#143b63] overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 py-10 md:py-16 grid md:grid-cols-2 gap-8 items-center">
-        <div className="text-white space-y-5">
+      <div className="max-w-7xl mx-auto px-4 py-8 sm:py-10 md:py-16 grid md:grid-cols-2 gap-6 md:gap-8 items-center">
+        <div className="text-white space-y-4 md:space-y-5 order-2 md:order-1">
           <span className="inline-block bg-[#f6c34a] text-[#0e2a47] font-semibold text-xs px-3 py-1 rounded-full">
             LDM Móveis · Destaques da Semana
           </span>
-          <h1 className="text-3xl md:text-5xl font-black leading-tight">{slide.title}</h1>
-          <p className="text-white/80 text-base md:text-lg max-w-md">{slide.subtitle}</p>
-          <div className="flex flex-wrap gap-3 pt-2">
+          <h1 className="text-2xl sm:text-3xl md:text-5xl font-black leading-tight">{slide.title}</h1>
+          <p className="text-white/80 text-sm sm:text-base md:text-lg max-w-md">{slide.subtitle}</p>
+          <div className="flex flex-wrap gap-2 sm:gap-3 pt-2">
             <a href="#destaques">
-              <Button className="bg-[#f6c34a] hover:bg-[#e6b13a] text-[#0e2a47] font-bold rounded-full h-12 px-6">
+              <Button className="bg-[#f6c34a] hover:bg-[#e6b13a] text-[#0e2a47] font-bold rounded-full h-11 sm:h-12 px-5 sm:px-6">
                 {slide.cta}
               </Button>
             </a>
             <a href={wa} target="_blank" rel="noreferrer">
-              <Button variant="outline" className="border-white/60 text-white bg-transparent hover:bg-white/10 rounded-full h-12 px-6">
+              <Button variant="outline" className="border-white/60 text-white bg-transparent hover:bg-white/10 rounded-full h-11 sm:h-12 px-5 sm:px-6">
                 Fale no WhatsApp
               </Button>
             </a>
           </div>
-          <div className="flex gap-2 pt-4">
+          <div className="flex gap-2 pt-3 sm:pt-4">
             {HERO_SLIDES.map((s, idx) => (
               <button
                 key={s.id}
                 onClick={() => setI(idx)}
                 className={`h-1.5 rounded-full transition-all ${idx === i ? 'bg-[#f6c34a] w-10' : 'bg-white/40 w-6'}`}
+                aria-label={`Slide ${idx+1}`}
               />
             ))}
           </div>
         </div>
 
-        <div className="relative">
-          <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl bg-white/10">
+        <div className="relative order-1 md:order-2">
+          <div className="aspect-[4/3] rounded-xl md:rounded-2xl overflow-hidden shadow-2xl bg-white/10">
             <img src={slide.image} alt={slide.title} className="w-full h-full object-cover transition-opacity duration-500" />
           </div>
           <button

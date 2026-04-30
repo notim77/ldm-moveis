@@ -8,6 +8,7 @@ import WhatsAppButton from '../components/WhatsAppButton';
 import Footer from '../components/Footer';
 import { Toaster } from '../components/ui/toaster';
 import { listProducts, listPosts } from '../lib/api';
+import useSEO from '../hooks/useSEO';
 import { Link } from 'react-router-dom';
 import { MessageCircle, Calendar, ArrowRight } from 'lucide-react';
 import { Button } from '../components/ui/button';
@@ -37,6 +38,21 @@ const Home = () => {
     };
     load();
   }, []);
+
+  useSEO({
+    title: 'Móveis para escritório e residenciais em Brasília e Goiânia',
+    description: 'LDM Móveis: catálogo completo de cadeiras corporativas, mesas, cozinhas moduladas e móveis residenciais. Entrega em todo DF e Goiás, atendimento via WhatsApp.',
+    keywords: 'móveis Brasília, móveis Goiânia, cadeira de escritório, cozinha modulada, home office, móveis residenciais, LDM Móveis',
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@type': 'FurnitureStore',
+      name: 'LDM Móveis',
+      description: 'Móveis para escritório e residenciais em Brasília e Goiânia',
+      areaServed: ['Brasília', 'Goiânia', 'Distrito Federal', 'Goiás'],
+      telephone: '+5561998644870',
+      email: 'dosanjosmoveis9@gmail.com',
+    },
+  });
 
   return (
     <div className="min-h-screen bg-white text-[#0e2a47]" style={{ fontFamily: "'Montserrat', 'Poppins', system-ui, sans-serif" }}>

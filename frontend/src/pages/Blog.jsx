@@ -7,6 +7,7 @@ import { Input } from '../components/ui/input';
 import { Button } from '../components/ui/button';
 import { Search, Calendar, Tag, ChevronLeft, ChevronRight, Loader2 } from 'lucide-react';
 import { listPosts, listBlogCategories } from '../lib/api';
+import useSEO from '../hooks/useSEO';
 
 const Blog = () => {
   const [sp, setSp] = useSearchParams();
@@ -23,6 +24,12 @@ const Blog = () => {
     setLoading(true);
     listPosts({ category, q, page, limit: 9 }).then(setData).finally(() => setLoading(false));
   }, [category, q, page]);
+
+  useSEO({
+    title: 'Blog — Dicas de decoração, ergonomia e ambientes de trabalho',
+    description: 'Conteúdo da equipe LDM Móveis sobre decoração, ergonomia, home office, cozinhas, cadeiras e relacionamentos profissionais.',
+    keywords: 'blog LDM, dicas decoração, ergonomia trabalho, home office, cadeira ergonômica, cozinha planejada',
+  });
 
   const setParam = (k, v) => {
     const n = new URLSearchParams(sp);
@@ -43,13 +50,13 @@ const Blog = () => {
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-4 py-8 grid md:grid-cols-[240px_1fr] gap-6">
-        <aside className="bg-white rounded-xl border border-gray-200 p-4 h-fit md:sticky md:top-24">
-          <h3 className="font-bold text-[#0e2a47] mb-3">Categorias</h3>
-          <ul className="space-y-1">
-            <li><button onClick={() => setParam('cat','all')} className={`w-full text-left px-3 py-2 rounded-lg text-sm ${category==='all'?'bg-[#0e2a47] text-white':'hover:bg-gray-100 text-gray-700'}`}>Todas</button></li>
+      <div className="max-w-7xl mx-auto px-4 py-6 sm:py-8 grid md:grid-cols-[240px_1fr] gap-4 sm:gap-6">
+        <aside className="bg-white rounded-xl border border-gray-200 p-3 sm:p-4 h-fit md:sticky md:top-24">
+          <h3 className="font-bold text-[#0e2a47] mb-2 sm:mb-3">Categorias</h3>
+          <ul className="flex md:block gap-2 overflow-x-auto md:overflow-visible pb-2 md:pb-0 md:space-y-1">
+            <li className="shrink-0"><button onClick={() => setParam('cat','all')} className={`whitespace-nowrap md:whitespace-normal w-full text-left px-3 py-2 rounded-lg text-sm ${category==='all'?'bg-[#0e2a47] text-white':'bg-gray-50 md:bg-transparent hover:bg-gray-100 text-gray-700'}`}>Todas</button></li>
             {cats.map((c) => (
-              <li key={c.slug}><button onClick={() => setParam('cat', c.slug)} className={`w-full text-left px-3 py-2 rounded-lg text-sm ${category===c.slug?'bg-[#0e2a47] text-white':'hover:bg-gray-100 text-gray-700'}`}>{c.label}</button></li>
+              <li key={c.slug} className="shrink-0"><button onClick={() => setParam('cat', c.slug)} className={`whitespace-nowrap md:whitespace-normal w-full text-left px-3 py-2 rounded-lg text-sm ${category===c.slug?'bg-[#0e2a47] text-white':'bg-gray-50 md:bg-transparent hover:bg-gray-100 text-gray-700'}`}>{c.label}</button></li>
             ))}
           </ul>
         </aside>

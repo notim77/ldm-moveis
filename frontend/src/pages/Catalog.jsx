@@ -8,6 +8,7 @@ import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Toaster } from '../components/ui/toaster';
 import { listProducts, listCategories } from '../lib/api';
+import useSEO from '../hooks/useSEO';
 import { Search, ChevronLeft, ChevronRight, Loader2 } from 'lucide-react';
 
 const Catalog = () => {
@@ -20,6 +21,12 @@ const Catalog = () => {
   const [data, setData] = useState({ items: [], total: 0, pages: 1 });
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState(q);
+
+  useSEO({
+    title: q ? `Busca: ${q} — Catálogo` : 'Catálogo completo de móveis',
+    description: 'Catálogo com mais de 1.400 produtos: cadeiras corporativas, mesas de escritório, cozinhas moduladas, móveis residenciais e muito mais.',
+    keywords: 'catálogo móveis, cadeiras escritório, cozinhas moduladas, mesas escritório, móveis residenciais',
+  });
 
   useEffect(() => { listCategories().then(setCats).catch(() => {}); }, []);
 
@@ -54,20 +61,19 @@ const Catalog = () => {
         </div>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 py-8 grid md:grid-cols-[240px_1fr] gap-6">
-        <aside className="bg-white rounded-xl border border-gray-200 p-4 h-fit sticky top-24">
-          <h3 className="font-bold text-[#0e2a47] mb-3">Categorias</h3>
-          <ul className="space-y-1">
-            <li>
-              <button onClick={() => setParam('cat', 'all')} className={`w-full text-left px-3 py-2 rounded-lg text-sm ${category === 'all' ? 'bg-[#0e2a47] text-white' : 'hover:bg-gray-100 text-gray-700'}`}>
-                Todos os produtos
+      <div className="max-w-7xl mx-auto px-4 py-6 sm:py-8 grid md:grid-cols-[240px_1fr] gap-4 sm:gap-6">
+        <aside className="bg-white rounded-xl border border-gray-200 p-3 sm:p-4 h-fit md:sticky md:top-24">
+          <h3 className="font-bold text-[#0e2a47] mb-2 sm:mb-3">Categorias</h3>
+          <ul className="flex md:block gap-2 overflow-x-auto md:overflow-visible pb-2 md:pb-0 md:space-y-1">
+            <li className="shrink-0"><button onClick={() => setParam('cat', 'all')} className={`whitespace-nowrap md:whitespace-normal w-full text-left px-3 py-2 rounded-lg text-sm ${category === 'all' ? 'bg-[#0e2a47] text-white' : 'bg-gray-50 md:bg-transparent hover:bg-gray-100 text-gray-700'}`}>
+                Todos
               </button>
             </li>
             {cats.map((c) => (
-              <li key={c.slug}>
-                <button onClick={() => setParam('cat', c.slug)} className={`w-full text-left px-3 py-2 rounded-lg text-sm flex items-center justify-between ${category === c.slug ? 'bg-[#0e2a47] text-white' : 'hover:bg-gray-100 text-gray-700'}`}>
+              <li key={c.slug} className="shrink-0">
+                <button onClick={() => setParam('cat', c.slug)} className={`whitespace-nowrap md:whitespace-normal w-full text-left px-3 py-2 rounded-lg text-sm md:flex md:items-center md:justify-between ${category === c.slug ? 'bg-[#0e2a47] text-white' : 'bg-gray-50 md:bg-transparent hover:bg-gray-100 text-gray-700'}`}>
                   <span>{c.label}</span>
-                  <span className={`text-xs ${category === c.slug ? 'text-white/70' : 'text-gray-400'}`}>{c.count}</span>
+                  <span className={`hidden md:inline text-xs ${category === c.slug ? 'text-white/70' : 'text-gray-400'}`}>{c.count}</span>
                 </button>
               </li>
             ))}

@@ -10,11 +10,18 @@ import { useToast } from '../hooks/use-toast';
 import { MessageCircle, Phone, Mail, MapPin, Clock, Send } from 'lucide-react';
 import { STORE, waLink } from '../lib/utils-ldm';
 import { createLead } from '../lib/api';
+import useSEO from '../hooks/useSEO';
 
 const Contact = () => {
   const { toast } = useToast();
   const [form, setForm] = useState({ name: '', email: '', phone: '', message: '' });
   const [sending, setSending] = useState(false);
+
+  useSEO({
+    title: 'Contato — Fale com a LDM Móveis',
+    description: 'Entre em contato com a LDM Móveis pelo WhatsApp (61) 99864-4870 ou envie uma mensagem. Atendimento em Brasília, Goiânia e região.',
+    keywords: 'contato LDM Móveis, whatsapp LDM, fale conosco, orçamento móveis',
+  });
 
   const submit = async (e) => {
     e.preventDefault();

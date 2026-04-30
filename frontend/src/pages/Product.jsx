@@ -6,6 +6,7 @@ import WhatsAppButton from '../components/WhatsAppButton';
 import { Button } from '../components/ui/button';
 import { Toaster } from '../components/ui/toaster';
 import { getProduct, listProducts, createLead } from '../lib/api';
+import useSEO from '../hooks/useSEO';
 import { useToast } from '../hooks/use-toast';
 import { MessageCircle, CheckCircle2, Package, Ruler, ShieldCheck, Truck, ArrowLeft, Loader2 } from 'lucide-react';
 import { waLink, STORE } from '../lib/utils-ldm';
@@ -28,6 +29,24 @@ const Product = () => {
       listProducts({ category: prod.category, limit: 8 }).then((r) => setRelated(r.items.filter((x) => x.id !== prod.id).slice(0, 4)));
     });
   }, [slug]);
+
+  useSEO({
+    title: p?.name,
+    description: p ? `${p.name}. ${p.description || 'Solicite orçamento pelo WhatsApp.'}` : null,
+    image: p?.image,
+    type: 'product',
+    keywords: p ? `${p.name}, ${p.category}, móveis LDM` : null,
+    jsonLd: p ? {
+      '@context': 'https://schema.org',
+      '@type': 'Product',
+      name: p.name,
+      image: p.image,
+      description: p.description,
+      sku: p.sku || p.id,
+      category: p.category,
+      brand: { '@type': 'Brand', name: 'LDM Móveis' },
+    } : null,
+  });
 
   if (!p) return (
     <div className="min-h-screen grid place-items-center">

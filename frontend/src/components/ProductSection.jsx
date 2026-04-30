@@ -30,9 +30,9 @@ const ProductSection = ({ id, title, subtitle, products, onView, accent = '#0e2a
           </div>
         </div>
 
-        {/* Grid for small, horizontal scroll for md+ */}
+        {/* Grid responsivo: 2 col no mobile, horizontal scroll em telas maiores */}
         <div className="grid grid-cols-2 sm:hidden gap-3">
-          {products.map((p) => (
+          {products.slice(0, 8).map((p) => (
             <ProductCard key={`${id}-${p.id}-${p.sku}`} p={p} onView={onView} />
           ))}
         </div>

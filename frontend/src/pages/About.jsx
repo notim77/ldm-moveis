@@ -4,9 +4,15 @@ import Footer from '../components/Footer';
 import WhatsAppButton from '../components/WhatsAppButton';
 import { Award, Users, Heart, Wrench, Target, Leaf } from 'lucide-react';
 import { STORE, waLink } from '../lib/utils-ldm';
+import useSEO from '../hooks/useSEO';
 import { Button } from '../components/ui/button';
 
 const About = () => {
+  useSEO({
+    title: 'Sobre a LDM Móveis',
+    description: 'Conheça a LDM Móveis: há mais de uma década oferecendo móveis de qualidade para escritórios, clínicas e residências em Brasília e Goiânia.',
+    keywords: 'LDM Móveis, sobre, empresa móveis Brasília, móveis Goiânia, história LDM',
+  });
   return (
     <div className="min-h-screen bg-white" style={{ fontFamily: "'Montserrat', system-ui, sans-serif" }}>
       <Header />
